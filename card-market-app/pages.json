@@ -1,0 +1,50 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+		  "path": "pages/explore/index",
+		  "style": {
+		    "navigationBarTitleText": "",
+		    "navigationStyle": "custom"
+		  }
+		}
+	],
+	"tabBar": {
+	    "color": "#999999",
+	    "selectedColor": "#f6c400",
+	    "backgroundColor": "#ffffff",
+	    "borderStyle": "black",
+	    "list": [
+	      {
+	        "pagePath": "pages/explore/index",
+	        "text": "探索",
+	        "iconPath": "static/tab/explore.png",
+	        "selectedIconPath": "static/tab/explore-active.png"
+	      },
+	      {
+	        "pagePath": "pages/market/home",
+	        "text": "集换",
+	        "iconPath": "static/tab/market.png",
+	        "selectedIconPath": "static/tab/market-active.png"
+	      },
+	      {
+	        "pagePath": "pages/message/index",
+	        "text": "消息",
+	        "iconPath": "static/tab/message.png",
+	        "selectedIconPath": "static/tab/message-active.png"
+	      },
+	      {
+	        "pagePath": "pages/user/index",
+	        "text": "个人",
+	        "iconPath": "static/tab/user.png",
+	        "selectedIconPath": "static/tab/user-active.png"
+	      }
+	    ]
+	  },
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}
