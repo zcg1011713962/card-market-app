@@ -71,11 +71,11 @@ if (uni.restoreGlobal) {
       const tags = ["最新", "宝可梦", "游戏王", "符文战场", "高达"];
       const activeTag = vue.ref("最新");
       const functions = [
-        { name: "集换行情" },
-        { name: "集换卡册" },
-        { name: "线下店家" },
-        { name: "卡组广场" },
-        { name: "竞价中心" }
+        { name: "集换行情", icon: "static/icons/jh.png" },
+        { name: "集换卡册", icon: "static/icons/kc.png" },
+        { name: "线下店家", icon: "static/icons/dj.png" },
+        { name: "卡组广场", icon: "static/icons/gc.png" },
+        { name: "竞价中心", icon: "static/icons/zx.png" }
       ];
       const feeds = vue.ref([
         {
@@ -140,7 +140,16 @@ if (uni.restoreGlobal) {
               class: "grid-item",
               key: item.name
             }, [
-              vue.createElementVNode("view", { class: "icon" }),
+              vue.createElementVNode(
+                "view",
+                {
+                  class: "icon",
+                  style: vue.normalizeStyle({ backgroundImage: "url(" + item.icon + ")" })
+                },
+                null,
+                4
+                /* STYLE */
+              ),
               vue.createElementVNode(
                 "text",
                 { class: "grid-text" },

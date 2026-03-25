@@ -28,7 +28,7 @@
         v-for="item in functions"
         :key="item.name"
       >
-        <view class="icon"></view>
+        <view class="icon" :style="{ backgroundImage: 'url(' + item.icon + ')' }"></view>
         <text class="grid-text">{{ item.name }}</text>
       </view>
     </view>
@@ -95,11 +95,11 @@ const activeTag = ref('最新')
 
 /* 功能入口 */
 const functions = [
-  { name: '集换行情' },
-  { name: '集换卡册' },
-  { name: '线下店家' },
-  { name: '卡组广场' },
-  { name: '竞价中心' }
+  { name: '集换行情', icon: 'static/icons/jh.png'},
+  { name: '集换卡册', icon: 'static/icons/kc.png' },
+  { name: '线下店家', icon: 'static/icons/dj.png' },
+  { name: '卡组广场', icon: 'static/icons/gc.png' },
+  { name: '竞价中心', icon: 'static/icons/zx.png' }
 ]
 
 /* 内容流（假数据） */
@@ -187,6 +187,9 @@ function switchTag(tag) {
   background: #ddd;
   border-radius: 20rpx;
   margin: 0 auto 10rpx;
+  background-size: contain;     
+  background-repeat: no-repeat; 
+  background-position: center;  
 }
 
 .grid-text {

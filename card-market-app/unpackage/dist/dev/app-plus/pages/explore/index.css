@@ -46,6 +46,9 @@
   background: #ddd;
   border-radius: 0.625rem;
   margin: 0 auto 0.3125rem;
+  background-size: contain;     
+  background-repeat: no-repeat; 
+  background-position: center;
 }
 .grid-text[data-v-4fcb34c5] {
   font-size: 0.75rem;
