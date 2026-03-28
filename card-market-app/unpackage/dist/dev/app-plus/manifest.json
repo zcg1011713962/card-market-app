@@ -110,7 +110,7 @@
       "height": "50px",
       "list": [
         {
-          "pagePath": "pages/explore/index",
+          "pagePath": "pages/index/index",
           "text": "探索",
           "iconPath": "/static/tab/explore.png",
           "selectedIconPath": "/static/tab/explore-active.png"
@@ -128,7 +128,7 @@
           "selectedIconPath": "/static/tab/message-active.png"
         },
         {
-          "pagePath": "pages/user/index",
+          "pagePath": "pages/login/aa",
           "text": "个人",
           "iconPath": "/static/tab/user.png",
           "selectedIconPath": "/static/tab/user-active.png"

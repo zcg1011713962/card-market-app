@@ -16,9 +16,12 @@
 	   
     <!-- 搜索框 -->
     <view class="search-box">
-      <text class="placeholder">
-        同音字 / 拼音 / 首字母 / 编号
-      </text>
+      <!-- 搜索图标 -->
+        <!-- 输入框 -->
+        <input 
+          class="search-input"
+          placeholder="同音字 / 拼音 / 首字母 / 编号"
+        />
     </view>
 
     <!-- 功能入口 -->
@@ -53,7 +56,10 @@
         :key="item.id"
         class="feed-card"
       >
-        <view class="feed-img"></view>
+		<view 
+		  class="feed-img"
+		  :style="{ backgroundImage: `url(${item.img})` }">
+		</view>
         <view class="feed-info">
           <text class="feed-title">{{ item.title }}</text>
           <text class="feed-sub">{{ item.sub }}</text>
@@ -62,32 +68,22 @@
     </view>
 
   </view>
+   <LoginPopup />
 </template>
-<script>
-	export default {
-	  data() {
-	    return {
-	      statusBarHeight: 0,
-	      tabs: ['关注', '探索', '广州'],
-	      currentTab: 1
-	    }
-	  },
-	  onLoad() {
-	    this.statusBarHeight = uni.getSystemInfoSync().statusBarHeight
-	  },
-	  methods: {
-	    switchTab(index) {
-	      this.currentTab = index
-	    }
-	  }
-	}
-</script>
+
 <script setup>
 import { ref } from 'vue'
+import { onLoad, onShow } from '@dcloudio/uni-app'
+import LoginPopup from '@/pages/components/LoginPopup.vue'
+import { useLoginPopup } from '@/utils/loginPopup.js'
+import { isLoggedIn } from '@/utils/userStatus.js'
+
+/* 状态栏高度 */
+const statusBarHeight = ref(0)
 
 /* 顶部 Tab */
-const topTabs = ['关注', '探索', '广州']
-const activeTopTab = ref(1)
+const tabs = ['关注', '探索', '广州']
+const currentTab = ref(1)
 
 /* 分类标签 */
 const tags = ['最新', '宝可梦', '游戏王', '符文战场', '高达']
@@ -102,36 +98,51 @@ const functions = [
   { name: '竞价中心', icon: 'static/icons/zx.png' }
 ]
 
-/* 内容流（假数据） */
+/* 内容流 */
 const feeds = ref([
   {
     id: 1,
-    title: '宝可梦卡牌的故事（222）',
-    sub: '保姆曼波'
+    title: '游戏王（10）',
+    sub: '赛事大厅',
+    img: 'static/feeds/yxw.png'
   },
   {
     id: 2,
-    title: '高达三弹环境分析',
-    sub: '赛事大厅'
+    title: '宝可梦卡牌的故事（222）',
+    sub: '保姆曼波',
+    img: 'static/feeds/bkm.png'
+  },
+  {
+    id: 3,
+    title: '高达三弹环境分析（11）',
+    sub: '赛事大厅',
+    img: 'static/feeds/gd.png'
   }
 ])
 
-/* 切换顶部 Tab */
-function switchTopTab(index) {
-  activeTopTab.value = index
-  console.log('切换顶部 Tab：', topTabs[index])
+/* 生命周期 */
+onLoad(() => {
+  statusBarHeight.value = uni.getSystemInfoSync().statusBarHeight
+})
 
-  // 以后在这里：
-  // loadFeed({ tab: topTabs[index], tag: activeTag.value })
+onShow(() => {
+  // 未登录浮窗	
+  console.log('登录状态', isLoggedIn.value)
+  const { show, hide} = useLoginPopup()
+  if (!isLoggedIn.value) {
+    show()
+  }else{
+	hide()
+  }
+})
+
+/* 方法 */
+const switchTab = (index) => {
+  currentTab.value = index
 }
 
-/* 切换分类 */
-function switchTag(tag) {
+const switchTag = (tag) => {
   activeTag.value = tag
-  console.log('切换分类：', tag)
-
-  // 以后在这里：
-  // loadFeed({ tab: topTabs[activeTopTab.value], tag })
 }
 </script>
 
@@ -227,8 +238,12 @@ function switchTag(tag) {
 }
 
 .feed-img {
-  height: 240rpx;
+  height: 360rpx;
+  width: 720rpx;
   background: #e5e5e5;
+  background-size: cover;     
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .feed-info {

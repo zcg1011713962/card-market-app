@@ -1,0 +1,66 @@
+
+.container {
+	  padding: 1.25rem;
+}
+.back {
+	  padding-top: 1.25rem;
+	  width: 1.25rem;
+	  height: 1.25rem;
+}
+.title {
+	  font-size: 1.5625rem;
+	  font-weight: bold;
+	  margin-top: 1.5625rem;
+	   margin-bottom: 1.875rem;
+}
+.input-box {
+	  border: 1px solid #eee;
+	  border-radius: 0.375rem;
+	  padding: 0.625rem;
+	  margin-bottom: 0.625rem;
+}
+.password {
+	  display: flex;
+	  align-items: center;
+}
+.password uni-input {
+	  flex: 1;
+}
+.eye {
+	  width: 1.25rem;
+	  height: 1.25rem;
+}
+.row {
+	  display: flex;
+	  justify-content: space-between;
+	  font-size: 0.75rem;
+	  color: #666;
+	  margin-bottom: 0.625rem;
+}
+.link {
+	  color: #2e7d32;
+}
+.loginBtn {
+	  background: #2e7d32;
+	  color: #fff;
+	  border-radius: 0.375rem;
+	  margin-top: 3.125rem;
+}
+.bottom {
+	  text-align: center;
+	  margin-top: 0.9375rem;
+}
+.other {
+	  text-align: center;
+	  margin: 5rem 0 0.625rem;
+	  color: #999;
+}
+.icons {
+	  display: flex;
+	  justify-content: center;
+}
+.icons uni-image {
+	  width: 1.875rem;
+	  height: 1.875rem;
+	  margin: 0 0.625rem;
+}
