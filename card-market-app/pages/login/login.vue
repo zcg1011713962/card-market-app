@@ -18,7 +18,7 @@
     <view class="input-box password">
       <input :password="!showPwd" v-model="password" placeholder="密码" />
       <image 
-        src="/static/icon-eye.png" 
+        src="/static/login/icon-eye.png" 
         class="eye"
         @click="showPwd = !showPwd"
       />
@@ -54,8 +54,9 @@
 <script setup>
 import { ref } from 'vue'
 import { useLoginPopup } from '@/utils/loginPopup.js'; // 全局状态管理
-import { loginSuccess } from '@/utils/userStatus.js'
+import { useUserStatus } from '@/utils/userStatus.js'
 
+const { loginSuccess } = useUserStatus()
 
 // 响应式数据
 const email = ref('')
@@ -80,7 +81,13 @@ const goBack = () => {
 const login =() =>{
 	const loginSucc = true;
 	if(loginSucc){
-		loginSuccess()
+		loginSuccess({
+		    nickname: '小飞棍',
+		    avatar: '/static/user/head3.png',
+		    gold: 9999,
+		    level: 5,
+			token: 'tttttttttttttttt'
+		  })
 		goHome()
 	}
 }
@@ -99,10 +106,10 @@ const login =() =>{
 	}
 	
 	.title {
-	  font-size: 50rpx;
+	  font-size: 35rpx;
 	  font-weight: bold;
 	  margin-top: 50rpx;
-	   margin-bottom: 60rpx;
+	  margin-bottom: 60rpx;
 	}
 	
 	
@@ -123,7 +130,7 @@ const login =() =>{
 	}
 	
 	.eye {
-	  width: 40rpx;
+	  width: 60rpx;
 	  height: 40rpx;
 	}
 	
@@ -140,8 +147,8 @@ const login =() =>{
 	}
 	
 	.loginBtn {
-	  background: #2e7d32;
-	  color: #fff;
+	  background: #f6c400;
+	  color: #000;
 	  border-radius: 12rpx;
 	  margin-top: 100rpx;
 	}

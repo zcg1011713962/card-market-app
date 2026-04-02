@@ -74,10 +74,11 @@
 <script setup>
 import { ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
-import LoginPopup from '@/pages/components/LoginPopup.vue'
+import LoginPopup from '@/pages/components/LoginPopup.vue' // 登录浮窗组件
 import { useLoginPopup } from '@/utils/loginPopup.js'
-import { isLoggedIn } from '@/utils/userStatus.js'
+import { useUserStatus  } from '@/utils/userStatus.js'
 
+const { isLogin, userInfo, logout } = useUserStatus()
 /* 状态栏高度 */
 const statusBarHeight = ref(0)
 
@@ -127,9 +128,9 @@ onLoad(() => {
 
 onShow(() => {
   // 未登录浮窗	
-  console.log('登录状态', isLoggedIn.value)
+  console.log('登录状态', isLogin.value)
   const { show, hide} = useLoginPopup()
-  if (!isLoggedIn.value) {
+  if (!isLogin.value) {
     show()
   }else{
 	hide()

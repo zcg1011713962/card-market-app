@@ -117,18 +117,18 @@
         },
         {
           "pagePath": "pages/market/home",
-          "text": "集换",
+          "text": "游戏",
           "iconPath": "/static/tab/market.png",
           "selectedIconPath": "/static/tab/market-active.png"
         },
         {
-          "pagePath": "pages/message/index",
-          "text": "消息",
+          "pagePath": "pages/friend/friend",
+          "text": "好友",
           "iconPath": "/static/tab/message.png",
           "selectedIconPath": "/static/tab/message-active.png"
         },
         {
-          "pagePath": "pages/login/aa",
+          "pagePath": "pages/profile/profile",
           "text": "个人",
           "iconPath": "/static/tab/user.png",
           "selectedIconPath": "/static/tab/user-active.png"

@@ -8,10 +8,10 @@
 	  height: 1.25rem;
 }
 .title {
-	  font-size: 1.5625rem;
+	  font-size: 1.09375rem;
 	  font-weight: bold;
 	  margin-top: 1.5625rem;
-	   margin-bottom: 1.875rem;
+	  margin-bottom: 1.875rem;
 }
 .input-box {
 	  border: 1px solid #eee;
@@ -27,7 +27,7 @@
 	  flex: 1;
 }
 .eye {
-	  width: 1.25rem;
+	  width: 1.875rem;
 	  height: 1.25rem;
 }
 .row {
@@ -41,8 +41,8 @@
 	  color: #2e7d32;
 }
 .loginBtn {
-	  background: #2e7d32;
-	  color: #fff;
+	  background: #f6c400;
+	  color: #000;
 	  border-radius: 0.375rem;
 	  margin-top: 3.125rem;
 }

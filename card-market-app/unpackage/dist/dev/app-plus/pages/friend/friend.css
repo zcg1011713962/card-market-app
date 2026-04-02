@@ -1,0 +1,152 @@
+
+.page[data-v-b7e6a9a8] {
+  background: #f5f6f8;
+  height: 100vh;
+}
+
+/* 顶部 */
+.top-tabs[data-v-b7e6a9a8] {
+  position: relative;
+  display: flex;
+  justify-content: center; /* ✅ 关键：让 tabs 居中 */
+  align-items: center;
+  padding: 0.625rem 0;
+}
+
+/* Tab容器 */
+.tabs[data-v-b7e6a9a8] {
+  display: flex;
+  gap: 1.25rem;
+}
+.tab[data-v-b7e6a9a8] {
+  color: #999;
+}
+.tab.active[data-v-b7e6a9a8] {
+  color: #000;
+  font-weight: bold;
+  border-bottom: 0.1875rem solid #f5c400;
+}
+
+/* +按钮 */
+.plus-btn[data-v-b7e6a9a8] {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  font-size: 1.25rem;
+  padding: 0.3125rem 0.625rem;
+}
+
+/* 搜索 */
+.search-box[data-v-b7e6a9a8] {
+  padding: 0.625rem;
+  background: #fff;
+}
+.search-input[data-v-b7e6a9a8] {
+  background: #f1f1f1;
+  border-radius: 0.9375rem;
+  padding: 0.46875rem 0.625rem;
+}
+
+/* 系统消息 */
+.system-msg[data-v-b7e6a9a8] {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.625rem;
+  background: #fff;
+  margin-top: 0.3125rem;
+}
+
+/* 列表 */
+.list[data-v-b7e6a9a8] {
+  height: calc(100vh - 8.125rem);
+}
+.item[data-v-b7e6a9a8] {
+  display: flex;
+  padding: 0.625rem;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+.avatar-box[data-v-b7e6a9a8] {
+  position: relative;
+}
+.avatar[data-v-b7e6a9a8] {
+  width: 2.8125rem;
+  height: 2.8125rem;
+  border-radius: 50%;
+}
+.online[data-v-b7e6a9a8] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: #00c853;
+  border-radius: 50%;
+  border: 0.0625rem solid #fff;
+}
+.content[data-v-b7e6a9a8] {
+  flex: 1;
+  margin-left: 0.625rem;
+}
+.top[data-v-b7e6a9a8] {
+  display: flex;
+  justify-content: space-between;
+}
+.time[data-v-b7e6a9a8] {
+  font-size: 0.75rem;
+  color: #999;
+}
+.bottom[data-v-b7e6a9a8] {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3125rem;
+}
+.msg[data-v-b7e6a9a8] {
+  color: #666;
+  max-width: 12.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.badge[data-v-b7e6a9a8] {
+  background: #ff4d4f;
+  color: #fff;
+  border-radius: 0.625rem;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+}
+.empty[data-v-b7e6a9a8] {
+  text-align: center;
+  padding: 3.125rem;
+  color: #999;
+}
+
+/* 菜单 */
+.menu-mask[data-v-b7e6a9a8] {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+}
+.menu[data-v-b7e6a9a8] {
+  position: absolute;
+  right: 0.625rem;
+  top: 3.75rem;
+  width: 7.5rem;
+  background: #333;
+  border-radius: 0.375rem;
+}
+.menu[data-v-b7e6a9a8]::before {
+  content: '';
+  position: absolute;
+  top: -0.3125rem;
+  right: 0.9375rem;
+  border: 0.3125rem solid transparent;
+  border-bottom-color: #333;
+}
+.menu-item[data-v-b7e6a9a8] {
+  padding: 0.625rem;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.menu-item[data-v-b7e6a9a8]:active {
+  background: #444;
+}
