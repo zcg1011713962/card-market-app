@@ -344,6 +344,9 @@ if (uni.restoreGlobal) {
   }
   const PagesIndexIndex = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-1cf27b2a"], ["__file", "D:/projects/uniapp/card-market-app/pages/index/index.vue"]]);
   const _imports_0$2 = "/static/msg/system.png";
+  const _imports_1$2 = "/static/icons/scan.png";
+  const _imports_2$2 = "/static/icons/add-friend.png";
+  const _imports_3$1 = "/static/icons/group.png";
   const _sfc_main$3 = {
     __name: "friend",
     setup(__props, { expose: __expose }) {
@@ -440,7 +443,7 @@ if (uni.restoreGlobal) {
         showMenu.value = false;
         uni.scanCode({
           success: (res) => {
-            formatAppLog("log", "at pages/friend/friend.vue:225", "扫码结果", res);
+            formatAppLog("log", "at pages/friend/friend.vue:238", "扫码结果", res);
           }
         });
       };
@@ -462,184 +465,192 @@ if (uni.restoreGlobal) {
     }
   };
   function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
-    const _component_LoginPopup = vue.resolveComponent("LoginPopup");
-    return vue.openBlock(), vue.createElementBlock(
-      vue.Fragment,
-      null,
-      [
-        vue.createElementVNode("view", { class: "page" }, [
-          vue.createElementVNode(
-            "view",
-            {
-              class: "top-tabs",
-              style: vue.normalizeStyle({ paddingTop: $setup.statusBarHeight + "px" })
-            },
-            [
-              vue.createElementVNode("view", { class: "tabs" }, [
-                (vue.openBlock(), vue.createElementBlock(
-                  vue.Fragment,
-                  null,
-                  vue.renderList($setup.tabs, (item, index) => {
-                    return vue.createElementVNode("view", {
-                      key: item,
-                      class: vue.normalizeClass(["tab", { active: $setup.currentTab === index }]),
-                      onClick: ($event) => $setup.switchTab(index)
-                    }, vue.toDisplayString(item), 11, ["onClick"]);
-                  }),
-                  64
-                  /* STABLE_FRAGMENT */
-                ))
-              ]),
-              vue.createElementVNode("view", {
-                class: "plus-btn",
-                onClick: $setup.toggleMenu
-              }, " ＋ ")
-            ],
-            4
-            /* STYLE */
-          ),
-          vue.createElementVNode("view", { class: "search-box" }, [
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.keyword = $event),
-                class: "search-input",
-                placeholder: "同音字 / 拼音 / 首字母 / 编号"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $setup.keyword]
-            ])
-          ]),
-          vue.createElementVNode("view", {
-            class: "system-msg",
-            onClick: $setup.goSystem
-          }, [
-            vue.createElementVNode("view", { class: "left" }, [
-              vue.createElementVNode("image", {
-                src: _imports_0$2,
-                class: "avatar"
-              }),
-              vue.createElementVNode("text", { class: "name" }, "系统通知")
-            ]),
-            vue.createElementVNode("view", { class: "right" }, [
-              $setup.systemUnread > 0 ? (vue.openBlock(), vue.createElementBlock(
-                "view",
-                {
-                  key: 0,
-                  class: "badge"
-                },
-                vue.toDisplayString($setup.systemUnread),
-                1
-                /* TEXT */
-              )) : vue.createCommentVNode("v-if", true)
-            ])
-          ]),
-          vue.createElementVNode("scroll-view", {
-            "scroll-y": "",
-            class: "list",
-            "refresher-enabled": "",
-            "refresher-triggered": $setup.isRefreshing,
-            onRefresherrefresh: $setup.onRefresh
-          }, [
-            (vue.openBlock(true), vue.createElementBlock(
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page" }, [
+      vue.createElementVNode(
+        "view",
+        {
+          class: "top-tabs",
+          style: vue.normalizeStyle({ paddingTop: $setup.statusBarHeight + "px" })
+        },
+        [
+          vue.createElementVNode("view", { class: "tabs" }, [
+            (vue.openBlock(), vue.createElementBlock(
               vue.Fragment,
               null,
-              vue.renderList($setup.filteredList, (item) => {
-                return vue.openBlock(), vue.createElementBlock("view", {
-                  key: item.userId,
-                  class: "item",
-                  onClick: ($event) => $setup.goChat(item)
-                }, [
-                  vue.createElementVNode("view", { class: "avatar-box" }, [
-                    vue.createElementVNode("image", {
-                      src: item.avatar,
-                      class: "avatar"
-                    }, null, 8, ["src"]),
-                    item.online ? (vue.openBlock(), vue.createElementBlock("view", {
-                      key: 0,
-                      class: "online"
-                    })) : vue.createCommentVNode("v-if", true)
-                  ]),
-                  vue.createElementVNode("view", { class: "content" }, [
-                    vue.createElementVNode("view", { class: "top" }, [
-                      vue.createElementVNode(
-                        "text",
-                        { class: "name" },
-                        vue.toDisplayString(item.nickname),
-                        1
-                        /* TEXT */
-                      ),
-                      vue.createElementVNode(
-                        "text",
-                        { class: "time" },
-                        vue.toDisplayString($setup.formatTime(item.lastTime)),
-                        1
-                        /* TEXT */
-                      )
-                    ]),
-                    vue.createElementVNode("view", { class: "bottom" }, [
-                      vue.createElementVNode(
-                        "text",
-                        { class: "msg" },
-                        vue.toDisplayString(item.lastMessage),
-                        1
-                        /* TEXT */
-                      ),
-                      item.unreadCount > 0 ? (vue.openBlock(), vue.createElementBlock(
-                        "view",
-                        {
-                          key: 0,
-                          class: "badge"
-                        },
-                        vue.toDisplayString(item.unreadCount > 99 ? "99+" : item.unreadCount),
-                        1
-                        /* TEXT */
-                      )) : vue.createCommentVNode("v-if", true)
-                    ])
-                  ])
-                ], 8, ["onClick"]);
+              vue.renderList($setup.tabs, (item, index) => {
+                return vue.createElementVNode("view", {
+                  key: item,
+                  class: vue.normalizeClass(["tab", { active: $setup.currentTab === index }]),
+                  onClick: ($event) => $setup.switchTab(index)
+                }, vue.toDisplayString(item), 11, ["onClick"]);
               }),
-              128
-              /* KEYED_FRAGMENT */
-            )),
-            $setup.filteredList.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "empty"
-            }, " 暂无消息 ")) : vue.createCommentVNode("v-if", true)
-          ], 40, ["refresher-triggered"]),
-          $setup.showMenu ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "menu-mask",
-            onClick: _cache[2] || (_cache[2] = ($event) => $setup.showMenu = false)
-          }, [
-            vue.createElementVNode("view", {
-              class: "menu",
-              onClick: _cache[1] || (_cache[1] = vue.withModifiers(() => {
-              }, ["stop"]))
-            }, [
-              vue.createElementVNode("view", {
-                class: "menu-item",
-                onClick: $setup.scanCode
-              }, "📷 扫一扫"),
-              vue.createElementVNode("view", {
-                class: "menu-item",
-                onClick: $setup.addFriend
-              }, "➕ 加好友"),
-              vue.createElementVNode("view", {
-                class: "menu-item",
-                onClick: $setup.createGroup
-              }, "👥 创建群组")
-            ])
-          ])) : vue.createCommentVNode("v-if", true)
+              64
+              /* STABLE_FRAGMENT */
+            ))
+          ]),
+          vue.createElementVNode("view", {
+            class: "plus-btn",
+            onClick: $setup.toggleMenu
+          }, " ＋ ")
+        ],
+        4
+        /* STYLE */
+      ),
+      vue.createElementVNode("view", { class: "search-box" }, [
+        vue.withDirectives(vue.createElementVNode(
+          "input",
+          {
+            "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.keyword = $event),
+            class: "search-input",
+            placeholder: "同音字 / 拼音 / 首字母 / 编号"
+          },
+          null,
+          512
+          /* NEED_PATCH */
+        ), [
+          [vue.vModelText, $setup.keyword]
+        ])
+      ]),
+      vue.createElementVNode("view", {
+        class: "system-msg",
+        onClick: $setup.goSystem
+      }, [
+        vue.createElementVNode("view", { class: "left" }, [
+          vue.createElementVNode("image", {
+            src: _imports_0$2,
+            class: "avatar"
+          }),
+          vue.createElementVNode("text", { class: "name" }, "系统通知")
         ]),
-        vue.createVNode(_component_LoginPopup)
-      ],
-      64
-      /* STABLE_FRAGMENT */
-    );
+        vue.createElementVNode("view", { class: "right" }, [
+          $setup.systemUnread > 0 ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "badge"
+            },
+            vue.toDisplayString($setup.systemUnread),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true)
+        ])
+      ]),
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "",
+        class: "list",
+        "refresher-enabled": "",
+        "refresher-triggered": $setup.isRefreshing,
+        onRefresherrefresh: $setup.onRefresh
+      }, [
+        (vue.openBlock(true), vue.createElementBlock(
+          vue.Fragment,
+          null,
+          vue.renderList($setup.filteredList, (item) => {
+            return vue.openBlock(), vue.createElementBlock("view", {
+              key: item.userId,
+              class: "item",
+              onClick: ($event) => $setup.goChat(item)
+            }, [
+              vue.createElementVNode("view", { class: "avatar-box" }, [
+                vue.createElementVNode("image", {
+                  src: item.avatar,
+                  class: "avatar"
+                }, null, 8, ["src"]),
+                item.online ? (vue.openBlock(), vue.createElementBlock("view", {
+                  key: 0,
+                  class: "online"
+                })) : vue.createCommentVNode("v-if", true)
+              ]),
+              vue.createElementVNode("view", { class: "content" }, [
+                vue.createElementVNode("view", { class: "top" }, [
+                  vue.createElementVNode(
+                    "text",
+                    { class: "name" },
+                    vue.toDisplayString(item.nickname),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "time" },
+                    vue.toDisplayString($setup.formatTime(item.lastTime)),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                vue.createElementVNode("view", { class: "bottom" }, [
+                  vue.createElementVNode(
+                    "text",
+                    { class: "msg" },
+                    vue.toDisplayString(item.lastMessage),
+                    1
+                    /* TEXT */
+                  ),
+                  item.unreadCount > 0 ? (vue.openBlock(), vue.createElementBlock(
+                    "view",
+                    {
+                      key: 0,
+                      class: "badge"
+                    },
+                    vue.toDisplayString(item.unreadCount > 99 ? "99+" : item.unreadCount),
+                    1
+                    /* TEXT */
+                  )) : vue.createCommentVNode("v-if", true)
+                ])
+              ])
+            ], 8, ["onClick"]);
+          }),
+          128
+          /* KEYED_FRAGMENT */
+        )),
+        $setup.filteredList.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+          key: 0,
+          class: "empty"
+        }, " 暂无消息 ")) : vue.createCommentVNode("v-if", true)
+      ], 40, ["refresher-triggered"]),
+      $setup.showMenu ? (vue.openBlock(), vue.createElementBlock("view", {
+        key: 0,
+        class: "menu-mask",
+        onClick: _cache[2] || (_cache[2] = ($event) => $setup.showMenu = false)
+      }, [
+        vue.createElementVNode("view", {
+          class: "menu",
+          onClick: _cache[1] || (_cache[1] = vue.withModifiers(() => {
+          }, ["stop"]))
+        }, [
+          vue.createElementVNode("view", {
+            class: "menu-item",
+            onClick: $setup.scanCode
+          }, [
+            vue.createElementVNode("image", {
+              src: _imports_1$2,
+              class: "menu-icon"
+            }),
+            vue.createElementVNode("text", null, "扫一扫")
+          ]),
+          vue.createElementVNode("view", {
+            class: "menu-item",
+            onClick: $setup.addFriend
+          }, [
+            vue.createElementVNode("image", {
+              src: _imports_2$2,
+              class: "menu-icon"
+            }),
+            vue.createElementVNode("text", null, "加好友")
+          ]),
+          vue.createElementVNode("view", {
+            class: "menu-item",
+            onClick: $setup.createGroup
+          }, [
+            vue.createElementVNode("image", {
+              src: _imports_3$1,
+              class: "menu-icon"
+            }),
+            vue.createElementVNode("text", null, "创建群组")
+          ])
+        ])
+      ])) : vue.createCommentVNode("v-if", true)
+    ]);
   }
   const PagesFriendFriend = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-b7e6a9a8"], ["__file", "D:/projects/uniapp/card-market-app/pages/friend/friend.vue"]]);
   const _imports_0$1 = "/static/login/icon-back.png";
@@ -749,8 +760,8 @@ if (uni.restoreGlobal) {
   const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__file", "D:/projects/uniapp/card-market-app/pages/login/login.vue"]]);
   const _imports_0 = "/static/user/gold.png";
   const _imports_1 = "/static/user/v1.png";
-  const _imports_2 = "/static/icons/card.png";
-  const _imports_3 = "/static/icons/fav.png";
+  const _imports_2 = "/static/icons/playh.png";
+  const _imports_3 = "/static/icons/record.png";
   const _imports_4 = "/static/icons/msg.png";
   const _imports_5 = "/static/icons/order.png";
   const _sfc_main$1 = {

@@ -53,12 +53,12 @@
     <view class="grid">
 
       <view class="grid-item" @click="checkLogin">
-        <image src="/static/icons/card.png" class="grid-icon"></image>
+        <image src="/static/icons/playh.png" class="grid-icon"></image>
         <text>播放</text>
       </view>
 
       <view class="grid-item" @click="checkLogin">
-        <image src="/static/icons/fav.png" class="grid-icon"></image>
+        <image src="/static/icons/record.png" class="grid-icon"></image>
         <text>战绩</text>
       </view>
 

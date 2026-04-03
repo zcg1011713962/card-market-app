@@ -87,15 +87,28 @@
     <!-- + 菜单 -->
     <view v-if="showMenu" class="menu-mask" @click="showMenu = false">
       <view class="menu" @click.stop>
-        <view class="menu-item" @click="scanCode">📷 扫一扫</view>
-        <view class="menu-item" @click="addFriend">➕ 加好友</view>
-        <view class="menu-item" @click="createGroup">👥 创建群组</view>
+    
+        <view class="menu-item" @click="scanCode">
+          <image src="/static/icons/scan.png" class="menu-icon" />
+          <text>扫一扫</text>
+        </view>
+    
+        <view class="menu-item" @click="addFriend">
+          <image src="/static/icons/add-friend.png" class="menu-icon" />
+          <text>加好友</text>
+        </view>
+    
+        <view class="menu-item" @click="createGroup">
+          <image src="/static/icons/group.png" class="menu-icon" />
+          <text>创建群组</text>
+        </view>
+    
       </view>
     </view>
 
   </view>
 
-  <LoginPopup />
+ <!-- <LoginPopup /> -->
 </template>
 
 <script setup>
@@ -386,7 +399,7 @@ const createGroup = () => {
   position: absolute;
   right: 20rpx;
   top: 120rpx;
-  width: 240rpx;
+  width: 280rpx;
   background: #333;
   border-radius: 12rpx;
 }
@@ -401,12 +414,22 @@ const createGroup = () => {
 }
 
 .menu-item {
-  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
   color: #fff;
+  font-size: 28rpx;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .menu-item:active {
   background: #444;
+}
+
+/* 图标 */
+.menu-icon {
+  width: 36rpx;
+  height: 36rpx;
 }
 </style>
